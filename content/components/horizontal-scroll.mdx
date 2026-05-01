@@ -1,0 +1,46 @@
+export const metadata = {
+  title: 'Horizontal Scroll',
+  description:
+    'Animated tabs using Framer Motion with a smoothly transitioning active background that animates from one tab to another',
+};
+
+## Framer-Motion
+
+<ComponentCodePreview name='framerhorizontalscroll'  responsive isTab>
+
+<TabCodePreview name='framerhorizontalscroll' >
+
+```tsx lib.ts
+export function throttle(fn: (...args: any[]) => any, wait: number) {
+  let shouldWait = false;
+
+  return function throttledFunction(this: any, ...args: any[]) {
+    if (!shouldWait) {
+      fn.apply(this, args);
+      shouldWait = true;
+      setTimeout(() => (shouldWait = false), wait);
+    }
+  };
+}
+```
+
+</TabCodePreview>
+
+> Don't add `flex` or `grid` to the parent `div/section` while using it.
+
+</ComponentCodePreview>
+
+We use lenis for smooth scrolling:
+
+```ts
+'use client'
+import { ReactLenis } from 'lenis/react'
+export default function HorizontalScroll(): JSX.Element {
+
+  return (
+    <ReactLenis root>
+     { /* content */ }
+    </ReactLenis>
+  )
+}
+```
